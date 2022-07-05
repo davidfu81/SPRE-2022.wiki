@@ -8,9 +8,7 @@ Our drone uses an Intel Realsense D415 depth camera for vision-based tasks. The 
 
 Installing on Ubuntu x86 is relatively straightforward. Other dependencies are likely needed, but those can be installed with simple `pip3` terminal commands.
 
-#### Installing Librealsense
-
-Run the following terminal commands.
+Run the following terminal commands to install librealsense
 
 ```
 sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-key F6E65AC044F831AC80A06380C8B3A55A6F3EFCDE || sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-key F6E65AC044F831AC80A06380C8B3A55A6F3EFCDE
@@ -27,7 +25,7 @@ Install opencv: `pip3 install opencv-python`
 
 ### Ubuntu (aarch64) - Raspberry Pi
 
-Follow the steps in this [guide](https://github.com/IntelRealSense/librealsense/blob/c94410a420b74e5fb6a414bd12215c05ddd82b69/doc/installation.md). Be sure to run the scripts to set Realsense permissions and the relevant patches. 
+Follow the steps in this [guide](https://github.com/IntelRealSense/librealsense/blob/c94410a420b74e5fb6a414bd12215c05ddd82b69/doc/installation.md) to install the SDK and Python wrapper from source. Be sure to run the scripts to set Realsense permissions and the relevant patches. 
 
 Here is a non-exhaustive list of packages we found necessary for installation:
 ```
@@ -52,3 +50,7 @@ Troubleshooting for `cmake` step:
 `No CMAKE_CXX_COMPILER`: Running `sudo apt-get install build-essential` should solve the problem.
 
 `Python config failure`: Try removing the Cmake cache with `rm CMakeCacheText.txt` Otherwise, the issue is probably with the python interpreter. Use the option `-DPYTHON_EXECUTABLE=(path of python interpreter)`. Python 3.8 has been verified to work.
+
+## Depth Image Processing
+
+
