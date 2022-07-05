@@ -6,6 +6,8 @@ Our drone uses an Intel Realsense D415 depth camera for vision-based tasks. The 
 
 ### Ubuntu (x86)
 
+Installing on Ubuntu x86 is relatively straightforward. Other dependencies are likely needed, but those can be installed with simple `pip3` terminal commands.
+
 #### Installing Librealsense
 
 Run the following terminal commands.
@@ -19,15 +21,9 @@ sudo apt-get install librealsense2-utils
 
 To open the Realsense GUI, run `realsense-viewer`.
 
-#### Installing Pyrealsense
+Install pyrealsense2 (the Python wrapper for librealsense): `pip3 install pyrealsense2`.
 
-Run `pip3 install pyrealsense2`
-
-#### Installing opencv
-
-Run `pip3 install opencv-python`
-
-##### Other dependencies are likely needed, but those can be installed with simple `pip3` terminal commands.
+Install opencv: `pip3 install opencv-python`
 
 ### Ubuntu (aarch64) - Raspberry Pi
 
@@ -46,6 +42,8 @@ sudo apt install libudev-dev libgtk-3-dev
 ```
 
 When running Cmake, use `cmake ../ -DFORCE_RSUSB_BACKEND=true -DCMAKE_BUILD_TYPE=release -DBUILD_PYTHON_BINDINGS=true` For a full list of cmake options see the [Intel documentation](https://dev.intelrealsense.com/docs/build-configuration). 
+
+When running `make`, using the flag `make -j4` may cause the Raspberry Pi to crash.
 
 To use pyrealsense2, copy the `.so` files found in `librealsense/build/wrappers/python` next to the Python script you want to run. Or copy them to `/usr/lib/python3/dist-packages`.
 
