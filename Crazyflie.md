@@ -1,6 +1,6 @@
 # Crazyflie
 
-We used the Crazyflie 2.0 because its open-source firmware and Python library make it easily customizable. This page details all of the software and hardware steps we took. First, you should look at Bitcraze's [tutorial](https://www.bitcraze.io/documentation/tutorials/getting-started-with-crazyflie-2-x/), which gives instructions for the Crazyflie's assembly.
+We used the Crazyflie 2.0 because its open-source firmware and Python library make it easily customizable. This page details all of the software and hardware steps we took. First, you should look at Bitcraze's [tutorial](https://www.bitcraze.io/documentation/tutorials/getting-started-with-crazyflie-2-x/), which gives instructions for assembling the Crazyflie.
 
 ## Getting Started with Crazyflie Software
 
@@ -39,6 +39,8 @@ The test/test.py script on this repo can be used to test a Crazyflie with a Flow
 ## Crazyflie Firmware
 
 Crazyflie firmware is necessary when you wish to edit the Crazyflie drivers or upload your own custom driver. These [instructions](https://www.bitcraze.io/documentation/repository/crazyflie-firmware/master/building-and-flashing/build/) detail the installation steps for crazyflie-firmware. However, we ran into trouble during the installation process and ended up using the [Bitcraze VM](https://github.com/bitcraze/bitcraze-vm) for all of our flashing.
+
+If you ever mess up the firmware, follow the steps under "Firmware Upgrade" on this [guide](https://www.bitcraze.io/documentation/repository/crazyflie-clients-python/master/userguides/userguide_client/) to re-flash the Crazyflie firmware.
 
 ## BigQuad Deck
 
