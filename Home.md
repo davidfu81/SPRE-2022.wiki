@@ -1,0 +1,3 @@
+# Welcome to the SPRE-2022 wiki!
+
+This is the wiki for David Fu and John Wallace's 2022 SPRE project. We built a larger version of the Crazyflie 2.0 quadrotor to serve as a sensor and control testbed for Princeton's Intelligent Robot Motion Lab. This wiki is a documentation of our drone's hardware and software for anyone looking to recreate or drone, or use it for their own work. We'd like to thank Nate Simon, Alec Farid, and Professor Majumdar for their support and guidance during our internship.
