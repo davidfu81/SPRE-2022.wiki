@@ -50,6 +50,30 @@ Troubleshooting for `cmake` step:
 
 `Python config failure`: Try removing the Cmake cache with `rm CMakeCacheText.txt` Otherwise, the issue is probably with the python interpreter. Use the option `-DPYTHON_EXECUTABLE=(path of python interpreter)`. Python 3.8 has been verified to work.
 
+## Camera Properties
+The depth camera has a few properties that are important for working with the depth data, all of which can be found in this [datasheet](https://www.intel.com/content/dam/support/us/en/documents/emerging-technologies/intel-realsense-technology/Intel-RealSense-D400-Series-Datasheet.pdf). In this section we summarize the most important things.
+
+The D400 cameras use two imagers to detect depth. As a result, the camera can only detect depth in the overlapping field of view between the left and right imagers. This is why there is a horizontal field of view (HFOV) for the left imager _and_ a depth field of view (DFOV) which is the FOV of the overlapping area. For the D415, the HFOV is 69 degrees and the DFOV is 65 degrees. 
+
+In addition, the depth frame is taken from the left image, which is why there is an invalid depth band on the left of the image. 
+
+<img width="450" alt="Screen Shot 2022-07-06 at 12 02 10 PM" src="https://user-images.githubusercontent.com/64744720/177594228-a5c5e99c-cb21-4070-acd4-1aea4488b229.png">
+
+To calculate the width of this band, you also need the baseline (the distance between the two imagers), and the distance of the scene from the camera, which we arbitrarily set to 1 meter. You can see the formula in the datasheet and how we implemented it in lines 47-50 of `ReactiveAvoidance.py`
+
 ## Depth Image Processing
 
+### Reactive Avoidance
+We used a simple reactive algorithm to do obstacle avoidance, under the assumption that any obstacle would take up the entire vertical length of the screen. You can see our implementation in `ReactiveAvoidance.py` In every time step we:
+1. Take the middle horizontal strip of the image (twenty pixels above and below the middle)
+2. Process it to reduce noise (See Noise)
+3. Find the largest "gap" in the image by finding the longest sequence of pixels that have a higher depth than a given ceiling. We chose a ceiling of two meters, which can be converted to the depth frame units through the `depth_frame.get_units()` method which returns meters per depth frame units.
+4. Calculate the width of the gap (formula for meters per pixel on line 46)
+5. If the gap is less than 0.5 meters wide, then stop the drone. Otherwise fly towards the center of the gap
+
+### Noise
+Our depth image data was very noisy. This may have been fixed by following the steps to [self-calibrate](https://dev.intelrealsense.com/docs/self-calibration-for-depth-cameras) the camera in realsense-viewer, but we could not get the self-calibration to work. There is also the "shadow" phenomenon, in which all objects in the image have a "depth shadow" that is detected as being very close to the camera. This presented a challenge for us, as the camera would correctly detect the object as being far away, but would then detect the shadow as an obstacle. We eliminated noise by:
+1. Taking a running average of the middle band
+2. Converting the middle band to black (0) and white (1), with black being less than the ceiling and white being above
+3. Using a mean filter and then rounding to eliminate "skinny" obstacles (shadows)
 
