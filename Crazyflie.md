@@ -1,4 +1,3 @@
-# Crazyflie
 
 We used the Crazyflie 2.0 because its open-source firmware and Python library make it easily customizable. This page details all of the software and hardware steps we took. First, you should look at Bitcraze's [tutorial](https://www.bitcraze.io/documentation/tutorials/getting-started-with-crazyflie-2-x/), which gives instructions for assembling the Crazyflie.
 
@@ -79,7 +78,7 @@ Save the configuration.
 
 These steps may also be substituted with editing the config files and setting the appropriate flags, but we were not able to get this to work.
 
-Now run `make` and then `make cload`. There will be a prompt to restart the Crazyflie in bootloader mode. To do this, make sure the Crazyflie is off, then hold the power button until the blue light blinks then release. You should see both blue lights on. The updated firmware will then be flashed to the Crazyflie. Note that, if the patches worked, then the motors will not spin on startup.
+Now run `make` and then `make cload`. There will be a prompt to restart the Crazyflie in bootloader mode. To do this, make sure the Crazyflie is off, then hold the power button and release when the blue light blinks. You should see both blue lights on. The updated firmware will then be flashed to the Crazyflie. Note that, if the patches worked, then the motors will not spin on startup.
 
 ### Test BigQuad Deck
 To see if your patches worked, use cfclient to connect to the Crazyflie with the BigQuad and Flowdeck attached. Open the parameters tab by going to View -> Tabs and checking the "Parameters" box. There should now be a Parameters tab next to the main "Flight Control" tab. If the patches worked, under "deck" you should see a 1 next to the "bcBigQuad" and "bcFlow2" parameters.
