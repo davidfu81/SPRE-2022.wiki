@@ -50,7 +50,9 @@ The Big Quad Deck is an expansion deck for the Crazyflie that can be directly co
 First, solder a patch on the Flowdeck from the IO3 pin to the IO1 pin. For reference, here is the Flowdeck [schematic](https://www.bitcraze.io/documentation/hardware/flow_deck_2/flow-deck-v2-reva.pdf). The product page says to cut the trace of the IO3 pin on the Flowdeck, but we cut the pin on the headers and this also worked.
 
 ### Software Patch
-Go to the cloned crazyflie-firmware repo (in our case it was already cloned on the Bitcraze VM). Open the flowdeck driver (`crazyflie-firmware/src/deck/drivers/src/flowdeck_v1v2.c`) and change all references to the IO3 pin to IO1.
+The necessary software patches are implemented in the firmware folder of this repo. You can make and flash from there.
+
+To do the patches yourself: Go to the cloned crazyflie-firmware repo (in our case it was already cloned on the Bitcraze VM). Open the flowdeck driver (`crazyflie-firmware/src/deck/drivers/src/flowdeck_v1v2.c`) and change all references to the IO3 pin to IO1.
 
 Line 81: Change `#define NCS_PIN DECK_GPIO_IO3` to `#define NCS_PIN DECK_GPIO_IO1`.
 
