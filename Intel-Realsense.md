@@ -1,3 +1,5 @@
+Back to David and John SPRE 2022 [homepage](https://github.com/irom-lab/wiki/wiki/David-and-John's-SPRE-2022-Project)
+
 
 Our drone uses an Intel Realsense D415 depth camera for vision-based tasks. The camera is mounted to the front of the drone, and is connected via USB to the Raspberry Pi, where we use the Intel Realsense SDK to process image data. This page details what we did to establish the Realsense-Pi pipeline.
 
@@ -23,6 +25,13 @@ Install pyrealsense2 (the Python wrapper for librealsense): `pip3 install pyreal
 Install opencv: `pip3 install opencv-python`
 
 ### Ubuntu (aarch64) - Raspberry Pi
+
+
+First install Ubuntu 20.04 on the Raspberry Pi:
+
+* Format an SD card using MS-DOS/FAT32 formatting option using Disk Utility. Flash the card with Ubuntu Server 20.04 LTS (64 bit) using the Raspberry Pi Imager.
+
+* Follow the steps in this [guide](https://linuxhint.com/install-ubuntu-desktop-20-04-lts-on-raspberry-pi-4/). Ignore the section on flashing to the SD Card and start from "Powering on the Rasperry Pi 4". To connect to Princeton's servicenet, use `GROUP=sudo`, `ssid=servicenet`, and `key_mgmt=NONE`. Do not provide a `psk` option. You may need to reinitialize `wpa_supplicant.conf` after rebooting and before installing ubuntu desktop.
 
 Follow the steps in this [guide](https://github.com/IntelRealSense/librealsense/blob/c94410a420b74e5fb6a414bd12215c05ddd82b69/doc/installation.md) to install the SDK and Python wrapper from source. Be sure to run the scripts to set Realsense permissions and the relevant patches. 
 
@@ -57,9 +66,15 @@ The D400 cameras use two imagers to detect depth. As a result, the camera can on
 
 In addition, the depth frame is taken from the left image, which is why there is an invalid depth band on the left of the image. 
 
+<p align='center'>
 <img width="450" alt="Screen Shot 2022-07-06 at 12 02 10 PM" src="https://user-images.githubusercontent.com/64744720/177594228-a5c5e99c-cb21-4070-acd4-1aea4488b229.png">
+</p>
 
-To calculate the width of this band, you also need the baseline (the distance between the two imagers), and the distance of the scene from the camera, which we arbitrarily set to 1 meter. You can see the formula in the datasheet and how we implemented it in lines 47-50 of `ReactiveAvoidance.py`
+To calculate the width of this band, you also need the baseline (B), which is the distance between the two imagers, and the distance of the scene from the camera (Z), which we arbitrarily set to 1 meter. You can see the formula in the datasheet and how we implemented it in lines 47-50 of `ReactiveAvoidance.py`. If the ratio of the widths of the invalid depth band to the total horizontal image is DBR, then
+
+<p align='center'>
+<img src="https://latex.codecogs.com/svg.image?\text{DBR} = \frac{B}{2Z\tan{(\frac{HFOV}{2}))}}" />  
+</p>
 
 ## Depth Image Processing
 
@@ -68,7 +83,12 @@ We used a simple reactive algorithm to do obstacle avoidance, under the assumpti
 1. Take the middle horizontal strip of the image (twenty pixels above and below the middle)
 2. Process it to reduce noise (See Noise)
 3. Find the largest "gap" in the image by finding the longest sequence of pixels that have a higher depth than a given ceiling. We chose a ceiling of two meters, which can be converted to the depth frame units through the `depth_frame.get_units()` method which returns meters per depth frame units.
-4. Calculate the width of the gap (formula for meters per pixel on line 46)
+4. Calculate the width of the gap. 
+
+<p align='center'>
+<img src="https://latex.codecogs.com/svg.image?\text{Meters Per Pixel} = 2\frac{\text{ceiling}}{\text{image width}}\tan{\frac{DFOV}{2}}" />  
+</p>
+
 5. If the gap is less than 0.5 meters wide, then stop the drone. Otherwise fly towards the center of the gap
 
 ### Noise
