@@ -1,3 +1,5 @@
+Back to David and John SPRE 2022 [homepage](https://github.com/irom-lab/wiki/wiki/David-and-John's-SPRE-2022-Project)
+
 
 We used the Crazyflie 2.0 because its open-source firmware and Python library make it easily customizable. This page details all of the software and hardware steps we took. First, you should look at Bitcraze's [tutorial](https://www.bitcraze.io/documentation/tutorials/getting-started-with-crazyflie-2-x/), which gives instructions for assembling the Crazyflie.
 
@@ -63,18 +65,19 @@ Line 247: Change `.usedGpio = DECK_USING_IO_3,` to `.usedGpio = DECK_USING_IO_1,
 Inside of the crazyflie-firmware directory, run `make clean`. 
 
 Then set the necessary parameters (detailed on the product page) using `make menuconfig`. A GUI will show up. Navigate to "Expansion Deck Configuration".
-
-<img src="https://user-images.githubusercontent.com/64744720/177412280-ae4891e0-2d84-4b6e-a36d-27454b5e1df8.jpeg" width="400"/>
-
+<p align='center'>
+<img width="450" alt="Screen Shot 2022-07-07 at 11 18 28 AM" src="https://user-images.githubusercontent.com/64744720/177810111-b35488ce-57cb-435f-93f3-3e0f196b04dc.png">
+</p>
 
 Make sure "Support the BigQuad deck" and "Enable Bigquad deck capabilities" are activated, but "Enable Bigquad deck PM" is not.
-
-<img src="https://user-images.githubusercontent.com/64744720/177412315-a882e942-66c1-4083-99f0-0ec85af088d6.jpeg" width="400"/>
-
+<p align='center'>
+<img width="450" alt="Screen Shot 2022-07-07 at 11 18 44 AM" src="https://user-images.githubusercontent.com/64744720/177810199-f4f43f51-0dd4-4fbc-94e0-61e87e869318.png">
+</p>
 
 Save the configuration.
-
-<img src="https://user-images.githubusercontent.com/64744720/177413908-554fa16c-8540-48c5-9d5d-8d0b114364e4.jpeg" width="400"/>
+<p align='center'>
+<img width="450" alt="Screen Shot 2022-07-07 at 11 18 53 AM" src="https://user-images.githubusercontent.com/64744720/177810251-5fef2e63-4ed3-428d-ae4c-d03e92a52993.png">
+</p>
 
 These steps may also be substituted with editing the config files and setting the appropriate flags, but we were not able to get this to work.
 
@@ -82,4 +85,7 @@ Now run `make` and then `make cload`. There will be a prompt to restart the Craz
 
 ### Test BigQuad Deck
 To see if your patches worked, use cfclient to connect to the Crazyflie with the BigQuad and Flowdeck attached. Open the parameters tab by going to View -> Tabs and checking the "Parameters" box. There should now be a Parameters tab next to the main "Flight Control" tab. If the patches worked, under "deck" you should see a 1 next to the "bcBigQuad" and "bcFlow2" parameters.
+<p align='center'>
+<img width="500" alt="Screen Shot 2022-07-07 at 11 24 12 AM" src="https://user-images.githubusercontent.com/64744720/177811269-4da9281b-d31b-4890-b8ad-0ddafddd0cf8.png">
+</p>
 
